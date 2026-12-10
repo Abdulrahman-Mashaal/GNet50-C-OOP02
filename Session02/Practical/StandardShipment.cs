@@ -12,5 +12,14 @@ namespace Session02.Practical
         }
 
         #endregion
+
+        #region Properties
+
+        protected override string ShipmentType
+        {
+            get { return "Standard Shipment"; }
+        }
+
+        #endregion
     }
 }

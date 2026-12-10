@@ -38,6 +38,20 @@ namespace Session02.Practical
             get { return base.EstimatedCost + ExtraFee; }
         }
 
+        protected override string ShipmentType
+        {
+            get { return "Express Shipment"; }
+        }
+
+        #endregion
+
+        #region Methods
+
+        protected override void PrintAdditionalDetails()
+        {
+            Console.WriteLine($"Extra Fee          : {ExtraFee} EGP");
+        }
+
         #endregion
     }
 }

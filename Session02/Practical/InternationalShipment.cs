@@ -53,6 +53,21 @@ namespace Session02.Practical
             get { return base.EstimatedCost + CustomsFee; }
         }
 
+        protected override string ShipmentType
+        {
+            get { return "International Shipment"; }
+        }
+
+        #endregion
+
+        #region Methods
+
+        protected override void PrintAdditionalDetails()
+        {
+            Console.WriteLine($"Destination Country: {DestinationCountry}");
+            Console.WriteLine($"Customs Fee        : {CustomsFee} EGP");
+        }
+
         #endregion
     }
 }

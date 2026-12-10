@@ -99,6 +99,12 @@ namespace Session02.Practical
             get { return DeliveryFee + (Weight * 5); }
         }
 
+        // Title printed above the shipment details; each child class overrides it
+        protected virtual string ShipmentType
+        {
+            get { return "Shipment"; }
+        }
+
         #endregion
 
         #region Methods
@@ -113,12 +119,20 @@ namespace Session02.Practical
         // Prints all shipment information including the estimated cost
         public void PrintShipment()
         {
-            Console.WriteLine($"Tracking Code: {TrackingCode}");
-            Console.WriteLine($"Description: {Description}");
-            Console.WriteLine($"Weight: {Weight} KG");
-            Console.WriteLine($"Delivery Fee: {DeliveryFee} EGP");
-            Console.WriteLine($"Destination: {Destination.GetFullAddress()}");
-            Console.WriteLine($"Estimated Cost: {EstimatedCost} EGP");
+            Console.WriteLine(ShipmentType);
+            Console.WriteLine();
+            Console.WriteLine($"Tracking Code      : {TrackingCode}");
+            Console.WriteLine($"Description        : {Description}");
+            Console.WriteLine($"Weight             : {Weight} KG");
+            Console.WriteLine($"Delivery Fee       : {DeliveryFee} EGP");
+            Console.WriteLine($"Destination        : {Destination.GetFullAddress()}");
+            PrintAdditionalDetails();   // extra lines of the child class (if any)
+            Console.WriteLine($"Estimated Cost     : {EstimatedCost} EGP");
+        }
+
+        // Child classes override this to print their own extra properties
+        protected virtual void PrintAdditionalDetails()
+        {
         }
 
         #endregion
