@@ -92,8 +92,9 @@ namespace Session02.Practical
             set { _destination = value; }
         }
 
-        // Calculated on request, not stored in a field
-        public decimal EstimatedCost
+        // Calculated on request, not stored in a field.
+        // virtual -> child classes can override it to add their own fees
+        public virtual decimal EstimatedCost
         {
             get { return DeliveryFee + (Weight * 5); }
         }
