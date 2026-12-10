@@ -5,7 +5,7 @@ namespace Session02.Practical
         #region Private Fields
         private string _trackingCode;
         private string _description;
-        private double _weight;
+        private decimal _weight;
         private decimal _deliveryFee;
         private DeliveryAddress _destination;
         #endregion
@@ -19,7 +19,7 @@ namespace Session02.Practical
         }
 
         // Constructor 2: all data
-        public Shipment(string trackingCode, string description, double weight, decimal deliveryFee, DeliveryAddress destination)
+        public Shipment(string trackingCode, string description, decimal weight, decimal deliveryFee, DeliveryAddress destination)
         {
             // Start from valid defaults, so if an argument is invalid
             // the setter keeps this default and the object stays valid
@@ -64,7 +64,7 @@ namespace Session02.Practical
         }
 
         // Read/write with validation
-        public double Weight
+        public decimal Weight
         {
             get { return _weight; }
             set
@@ -95,7 +95,7 @@ namespace Session02.Practical
         // Calculated on request, not stored in a field
         public decimal EstimatedCost
         {
-            get { return DeliveryFee + (decimal)(Weight * 5); }
+            get { return DeliveryFee + (Weight * 5); }
         }
 
         #endregion
