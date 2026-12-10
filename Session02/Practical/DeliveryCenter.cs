@@ -2,8 +2,40 @@ namespace Session02.Practical
 {
     public class DeliveryCenter
     {
+        #region Constants
+        private const int MaxShipments = 20;
+        #endregion
+
         #region Private Fields
-        private Shipment?[] _shipments = new Shipment?[10];
+        private string _centerName;
+
+        // Private array: can hold any shipment type (Standard / Express / International)
+        private Shipment?[] _shipments = new Shipment?[MaxShipments];
+        #endregion
+
+        #region Constructors
+
+        public DeliveryCenter(string centerName)
+        {
+            _centerName = "Unknown";   // valid default
+            CenterName = centerName;
+        }
+
+        #endregion
+
+        #region Properties
+
+        // Cannot be null, empty or whitespace -> keep previous valid value
+        public string CenterName
+        {
+            get { return _centerName; }
+            set
+            {
+                if (!string.IsNullOrWhiteSpace(value))
+                    _centerName = value;
+            }
+        }
+
         #endregion
 
         #region Indexers
@@ -55,6 +87,41 @@ namespace Session02.Practical
                 }
             }
             return false;
+        }
+
+        // Searches for a shipment by its tracking code.
+        // Found -> remove it and return true, otherwise return false
+        public bool RemoveShipment(string trackingCode)
+        {
+            for (int i = 0; i < _shipments.Length; i++)
+            {
+                if (_shipments[i] != null && _shipments[i]!.TrackingCode == trackingCode)
+                {
+                    _shipments[i] = null;   // the free slot can be reused by AddShipment
+                    return true;
+                }
+            }
+            return false;
+        }
+
+        // Prints all stored shipments, skipping empty positions
+        public void PrintAllShipments()
+        {
+            bool isFirst = true;
+            for (int i = 0; i < _shipments.Length; i++)
+            {
+                if (_shipments[i] == null)
+                    continue;
+
+                if (!isFirst)
+                    Console.WriteLine("\n----------------------------------------\n");
+
+                _shipments[i]!.PrintShipment();
+                isFirst = false;
+            }
+
+            if (isFirst)
+                Console.WriteLine("No shipments stored.");
         }
 
         #endregion
